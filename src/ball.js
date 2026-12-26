@@ -11,8 +11,8 @@ let x = (gameFieldWidth - ballDiameter) / 2;
 let y = gameFieldHeight * 0.9 - ballDiameter;
 let horizontalSpeed = ballSpeed * Math.sin((ballAngle * Math.PI) / 180);
 let verticalSpeed = -ballSpeed * Math.cos((ballAngle * Math.PI) / 180);
-let direction = "";
 let isBallPaused = true;
+let extraLifeScore = 10000;
 
 function checkIfHitBorders() {
 	if (x >= gameFieldWidth - ballDiameter) {
@@ -23,6 +23,7 @@ function checkIfHitBorders() {
 		invertHorizontal();
 	}
 
+	// Ball touches bottom
 	if (y >= gameFieldHeight - ballDiameter) {
 		if (lives == 0) {
 			y = gameFieldHeight - ballDiameter;
@@ -31,8 +32,7 @@ function checkIfHitBorders() {
 		} else {
 			// Still lives left
 			lives--;
-			const heartsArr = Array.from(document.querySelectorAll(".heart"));
-			heartsArr[heartsArr.length - 1].remove();
+			displayLives();
 
 			x = (gameFieldWidth - ballDiameter) / 2;
 			y = gameFieldHeight * 0.9 - ballDiameter;
@@ -122,7 +122,14 @@ function checkIfHitBlock() {
 			if (block.hitPoints == 0) {
 				block.element.remove();
 				blocks.splice(i, 1);
-				score = score + block.score;
+
+				score += block.score;
+				if (score >= extraLifeScore) {
+					lives++;
+					extraLifeScore += 10000;
+					displayLives();
+				}
+
 				maxScore = Math.max(maxScore, score);
 				localStorage.setItem("maxScore", maxScore);
 				maxScoreDiv.textContent = `Max Score: ${maxScore}`;

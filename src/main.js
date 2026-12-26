@@ -42,7 +42,17 @@ function start() {
 	gameField.append(ball);
 	gameField.style.cursor = "none";
 	initializeLevel1();
+	displayLives();
 	requestAnimationFrame(mainLoop);
+}
+
+function displayLives() {
+	const livesDiv = document.getElementById("lives");
+	let innerHtml = "<span>Lives: </span>";
+	for (let i = 0; i <= lives; i++) {
+		innerHtml += '<img src="assets/heart.png" alt="heart" class="heart" />';
+	}
+	livesDiv.innerHTML = innerHtml;
 }
 
 let lastTimestamp = 0;
