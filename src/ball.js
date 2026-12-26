@@ -1,5 +1,6 @@
 const ball = document.createElement("div");
 let ballSpeed = gameFieldWidth / 70;
+let ballAngle = 25;
 
 ball.id = "ball";
 const ballDiameter = gameFieldWidth / 46;
@@ -8,18 +9,18 @@ ball.style.width = ball.style.height = ballDiameter + "px";
 
 let x = (gameFieldWidth - ballDiameter) / 2;
 let y = gameFieldHeight * 0.9 - ballDiameter;
-let horizontalSpeed = ballSpeed * Math.sin((25 * Math.PI) / 180);
-let verticalSpeed = -ballSpeed * Math.cos((25 * Math.PI) / 180);
+let horizontalSpeed = ballSpeed * Math.sin((ballAngle * Math.PI) / 180);
+let verticalSpeed = -ballSpeed * Math.cos((ballAngle * Math.PI) / 180);
 let direction = "";
 let isBallPaused = true;
 
 function checkIfHitBorders() {
 	if (x >= gameFieldWidth - ballDiameter) {
 		x = gameFieldWidth - ballDiameter;
-		horizontalSpeed *= -1;
+		invertHorizontal();
 	} else if (x < 0) {
 		x = 0;
-		horizontalSpeed *= -1;
+		invertHorizontal();
 	}
 
 	if (y >= gameFieldHeight - ballDiameter) {
@@ -42,7 +43,7 @@ function checkIfHitBorders() {
 		}
 	} else if (y < 0) {
 		y = 0;
-		verticalSpeed *= -1;
+		invertVertical();
 	}
 }
 
@@ -77,12 +78,12 @@ function checkIfHitSpatula() {
 			const x = hitPosition * 2 - 1;
 
 			const maxAngle = 75;
-			const angle = x * maxAngle;
+			ballAngle = x * maxAngle;
 
-			horizontalSpeed = ballSpeed * Math.sin((angle * Math.PI) / 180);
-			verticalSpeed = -ballSpeed * Math.cos((angle * Math.PI) / 180);
+			horizontalSpeed = ballSpeed * Math.sin((ballAngle * Math.PI) / 180);
+			verticalSpeed = -ballSpeed * Math.cos((ballAngle * Math.PI) / 180);
 		} else {
-			horizontalSpeed *= -1;
+			invertHorizontal();
 		}
 	}
 }
@@ -113,9 +114,9 @@ function checkIfHitBlock() {
 			ball.style.top = ballPrevPos.top + "px";
 
 			if (checkHorizontalCollision(ballPrevPos, blockPos)) {
-				horizontalSpeed *= -1;
+				invertHorizontal();
 			} else {
-				verticalSpeed *= -1;
+				invertVertical();
 			}
 			block.hitPoints--;
 			if (block.hitPoints == 0) {

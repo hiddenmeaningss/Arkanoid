@@ -47,14 +47,24 @@ function start() {
 
 let lastTimestamp = 0;
 
+function invertHorizontal() {
+	ballAngle = (360 - ballAngle) % 360;
+}
+
+function invertVertical() {
+	ballAngle = (180 - ballAngle) % 360;
+}
+
 function mainLoop(timestamp) {
 	if (lastTimestamp != 0) {
 		const frameTime = timestamp - lastTimestamp;
-		lastTimestamp = timestamp;
 		const screenRefreshMultiplier = (60 * frameTime) / 1000;
 		spatulaSpeed = (gameFieldWidth / 60) * screenRefreshMultiplier;
 		ballSpeed = (gameFieldWidth / 70) * screenRefreshMultiplier;
+		horizontalSpeed = ballSpeed * Math.sin((ballAngle * Math.PI) / 180);
+		verticalSpeed = -ballSpeed * Math.cos((ballAngle * Math.PI) / 180);
 	}
+	lastTimestamp = timestamp;
 
 	startBtn.setAttribute("hidden", true);
 
