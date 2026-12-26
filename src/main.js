@@ -45,7 +45,17 @@ function start() {
 	requestAnimationFrame(mainLoop);
 }
 
-function mainLoop() {
+let lastTimestamp = 0;
+
+function mainLoop(timestamp) {
+	if (lastTimestamp != 0) {
+		const frameTime = timestamp - lastTimestamp;
+	}
+	lastTimestamp = timestamp;
+	const screenRefreshMultiplier = (60 * frameTime) / 1000;
+	spatulaSpeed = (gameFieldWidth / 60) * screenRefreshMultiplier;
+	ballSpeed = (gameFieldWidth / 70) * screenRefreshMultiplier;
+
 	startBtn.setAttribute("hidden", true);
 
 	if (!isBallPaused) {
@@ -80,7 +90,7 @@ function calculate() {
 		spatulaLeft =
 			Math.min(
 				spatulaLeft,
-				gameFieldWidth - spatulaWidth - spatulaSpeed
+				gameFieldWidth - spatulaWidth - spatulaSpeed,
 			) + spatulaSpeed;
 	}
 

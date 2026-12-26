@@ -2,7 +2,7 @@ const spatula = document.getElementById("spatula");
 const spatulaWidth = gameFieldWidth / 5;
 const spatulaTop = gameFieldHeight * 0.9;
 const spatulaHeight = gameFieldWidth / 36;
-const spatulaSpeed = gameFieldWidth / 60;
+let spatulaSpeed = gameFieldWidth / 60;
 let spatulaLeft = (gameFieldWidth - spatulaWidth) / 2;
 
 spatula.style.width = spatulaWidth + "px";
