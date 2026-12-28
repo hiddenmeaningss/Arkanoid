@@ -16,8 +16,10 @@ const scoreDiv = document.getElementById("score");
 let score = 0;
 
 let lives = 2;
+
 let level = 1;
 const maxLevel = 5;
+let levelReached = parseInt(localStorage.getItem("levelReached")) || 0;
 
 const gameFieldBorder = 6;
 gameFieldHeight -= 2 * gameFieldBorder;
@@ -55,8 +57,6 @@ function displayLives() {
 	livesDiv.innerHTML = innerHtml;
 }
 
-let lastTimestamp = 0;
-
 function invertHorizontal() {
 	ballAngle = (360 - ballAngle) % 360;
 }
@@ -65,6 +65,7 @@ function invertVertical() {
 	ballAngle = (180 - ballAngle) % 360;
 }
 
+let lastTimestamp = 0;
 function mainLoop(timestamp) {
 	if (lastTimestamp != 0) {
 		const frameTime = timestamp - lastTimestamp;
@@ -93,6 +94,8 @@ function mainLoop(timestamp) {
 		gameWonMsg.removeAttribute("hidden");
 		ball.setAttribute("hidden", "true");
 		nextLvlBtn.removeAttribute("hidden");
+		levelReached = Math.max(level, levelReached);
+		localStorage.setItem("levelReached", levelReached);
 		if (level == maxLevel) {
 			nextLvlBtn.textContent = "Play again";
 		}
