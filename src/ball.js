@@ -137,6 +137,7 @@ function checkIfHitBlock() {
 				isBallPaused = false;
 			} else {
 				block.element.classList.add("shine");
+				setTimeout(() => block.element.classList.remove("shine"), 500);
 			}
 
 			let allGold = true;

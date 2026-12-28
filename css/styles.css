@@ -31,6 +31,8 @@ body {
 	position: absolute;
 	background: url(../assets/background.png);
 	background-size: 48px 32px;
+	/* To hide block shadows */
+	overflow: hidden;
 }
 
 #ball {
@@ -43,6 +45,8 @@ body {
 	);
 	border-radius: 50%;
 	box-shadow: 10px 10px 5px rgba(0, 0, 0, 0.75);
+	/* To be over the shadow of the blocks */
+	z-index: 1;
 }
 
 #spatula {
@@ -50,7 +54,8 @@ body {
 	background: linear-gradient(#808080 0%, #e0e0e0 40%, #404040 100%);
 	border-radius: 20px;
 	box-shadow: 10px 10px 5px rgba(0, 0, 0, 0.75);
-	z-index: 1;
+	/* To be over the ball */
+	z-index: 2;
 }
 
 #spatula div:first-child {
@@ -212,7 +217,7 @@ button:hover {
 	font-size: 3vw;
 }
 
-.silver.shine {
+.shine {
 	animation: shiningEffect 0.5s linear;
 }
 
@@ -246,6 +251,7 @@ button:hover {
 	display: inline-flex;
 	justify-content: center;
 	align-items: center;
+	cursor: pointer;
 }
 
 #levels > div > img {

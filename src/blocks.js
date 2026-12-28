@@ -28,20 +28,20 @@ function initializeBlockRow(top, color, i) {
 			color == "white"
 				? 50
 				: color == "orange"
-				? 60
-				: color == "lightblue"
-				? 70
-				: color == "green"
-				? 80
-				: color == "red"
-				? 90
-				: color == "blue"
-				? 100
-				: color == "pink"
-				? 110
-				: color == "yellow"
-				? 120
-				: 50 * level,
+					? 60
+					: color == "lightblue"
+						? 70
+						: color == "green"
+							? 80
+							: color == "red"
+								? 90
+								: color == "blue"
+									? 100
+									: color == "pink"
+										? 110
+										: color == "yellow"
+											? 120
+											: 50 * level,
 	};
 
 	block.element.classList.add("block");
@@ -74,20 +74,20 @@ function initializeBlockColumn(top, left, color, i) {
 			color == "white"
 				? 50
 				: color == "orange"
-				? 60
-				: color == "lightblue"
-				? 70
-				: color == "green"
-				? 80
-				: color == "red"
-				? 90
-				: color == "blue"
-				? 100
-				: color == "pink"
-				? 110
-				: color == "yellow"
-				? 120
-				: 50 * level,
+					? 60
+					: color == "lightblue"
+						? 70
+						: color == "green"
+							? 80
+							: color == "red"
+								? 90
+								: color == "blue"
+									? 100
+									: color == "pink"
+										? 110
+										: color == "yellow"
+											? 120
+											: 50 * level,
 	};
 
 	block.element.classList.add("block");
@@ -106,22 +106,4 @@ function initializeBlockColumn(top, left, color, i) {
 	block.element.style.setProperty("--border-width", `${borderWidth}px`);
 
 	blocks.push(block);
-}
-
-function initializeNextLevel() {
-	for (let i = blocks.length - 1; i >= 0; i--) {
-		blocks[i].element.remove();
-		blocks.splice(i, 1);
-	}
-	if (level == 1) {
-		initializeLevel2();
-	} else if (level == 2) {
-		initializeLevel3();
-	} else if (level == 3) {
-		initializeLevel4();
-	} else if (level == 4) {
-		initializeLevel5();
-	} else if (level == maxLevel) {
-		location.reload();
-	}
 }

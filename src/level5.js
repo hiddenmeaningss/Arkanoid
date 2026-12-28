@@ -14,8 +14,6 @@ function initializeLevel5() {
 	gameField.style.backgroundSize = "48px 32px";
 	isBallPaused = true;
 
-	requestAnimationFrame(mainLoop);
-
 	initializeBlockRow(2 * blockHeight, "yellow", 3);
 	initializeBlockRow(2 * blockHeight, "yellow", 7);
 	initializeBlockColumn(3 * blockHeight, 4 * blockWidth, "yellow", 0);

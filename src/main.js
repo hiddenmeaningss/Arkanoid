@@ -1,8 +1,10 @@
 const screenHeight = document.body.getBoundingClientRect().height;
 const screenWidth = document.body.getBoundingClientRect().width;
 const gameField = document.getElementById("game-field");
+
 let gameFieldWidth = screenWidth;
 let gameFieldHeight = screenHeight;
+
 if (gameFieldHeight > gameFieldWidth) {
 	gameFieldHeight = gameFieldWidth;
 } else {
@@ -10,20 +12,20 @@ if (gameFieldHeight > gameFieldWidth) {
 }
 
 const maxScoreDiv = document.getElementById("max-score");
-let maxScore = parseInt(localStorage.getItem("maxScore")) || 0;
+let maxScore = parseInt(localStorage.getItem("maxScore"), 10) || 0;
 maxScoreDiv.textContent = `Max Score: ${maxScore}`;
+
 const scoreDiv = document.getElementById("score");
 let score = 0;
-
 let lives = 2;
-
 let level = 1;
 const maxLevel = 5;
-let levelReached = parseInt(localStorage.getItem("levelReached")) || 0;
+let levelReached = parseInt(localStorage.getItem("levelReached"), 10) || 0;
 
 const gameFieldBorder = 6;
 gameFieldHeight -= 2 * gameFieldBorder;
 gameFieldWidth -= 2 * gameFieldBorder;
+
 gameField.style.width = gameFieldWidth + "px";
 gameField.style.height = gameFieldHeight + "px";
 gameField.style.left = (screenWidth - gameFieldWidth) / 2 + "px";
@@ -40,21 +42,40 @@ let gameLost = false;
 let gameWon = false;
 let recentSpatulaHit = false;
 
-function start() {
+function start(level = 0) {
 	gameField.append(ball);
 	gameField.style.cursor = "none";
-	initializeLevel1();
+	switch (level) {
+		case 0:
+			initializeLevel1();
+			break;
+		case 1:
+			initializeLevel2();
+			break;
+		case 2:
+			initializeLevel3();
+			break;
+		case 3:
+			initializeLevel4();
+			break;
+		case 4:
+			initializeLevel5();
+			break;
+	}
 	displayLives();
+	levelsDiv.setAttribute("hidden", true);
 	requestAnimationFrame(mainLoop);
 }
 
 function displayLives() {
 	const livesDiv = document.getElementById("lives");
-	let innerHtml = "<span>Lives: </span>";
+	let livesHtml = "<span>Lives: </span>";
+
 	for (let i = 0; i <= lives; i++) {
-		innerHtml += '<img src="assets/heart.png" alt="heart" class="heart" />';
+		livesHtml += '<img src="assets/heart.png" alt="heart" class="heart" />';
 	}
-	livesDiv.innerHTML = innerHtml;
+
+	livesDiv.innerHTML = livesHtml;
 }
 
 function invertHorizontal() {
@@ -66,6 +87,7 @@ function invertVertical() {
 }
 
 let lastTimestamp = 0;
+
 function mainLoop(timestamp) {
 	if (lastTimestamp != 0) {
 		const frameTime = timestamp - lastTimestamp;
@@ -75,8 +97,8 @@ function mainLoop(timestamp) {
 		horizontalSpeed = ballSpeed * Math.sin((ballAngle * Math.PI) / 180);
 		verticalSpeed = -ballSpeed * Math.cos((ballAngle * Math.PI) / 180);
 	}
-	lastTimestamp = timestamp;
 
+	lastTimestamp = timestamp;
 	startBtn.setAttribute("hidden", true);
 
 	if (!isBallPaused) {
@@ -96,6 +118,7 @@ function mainLoop(timestamp) {
 		nextLvlBtn.removeAttribute("hidden");
 		levelReached = Math.max(level, levelReached);
 		localStorage.setItem("levelReached", levelReached);
+
 		if (level == maxLevel) {
 			nextLvlBtn.textContent = "Play again";
 		}
@@ -107,6 +130,7 @@ function calculate() {
 	y += verticalSpeed;
 
 	if (leftPressed && rightPressed) {
+		// do nothing
 	} else if (leftPressed) {
 		spatulaLeft = Math.max(spatulaLeft - spatulaSpeed, 0);
 	} else if (rightPressed) {
@@ -132,14 +156,10 @@ function draw() {
 }
 
 function detectCollision(ball, thing) {
-	if (
+	return (
 		checkVerticalCollision(ball, thing) &&
 		checkHorizontalCollision(ball, thing)
-	) {
-		return true;
-	} else {
-		return false;
-	}
+	);
 }
 
 function checkVerticalCollision(ball, thing) {
