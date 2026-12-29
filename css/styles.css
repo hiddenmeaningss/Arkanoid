@@ -213,7 +213,8 @@ button:hover {
 	height: 2vw;
 }
 
-#next-lvl-btn {
+#next-lvl-btn,
+#reset-btn {
 	font-size: 3vw;
 }
 

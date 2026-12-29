@@ -35,6 +35,7 @@ const gameLostMsg = document.getElementById("game-over-msg");
 const gameWonMsg = document.getElementById("game-won-msg");
 const startBtn = document.getElementById("start");
 const nextLvlBtn = document.getElementById("next-lvl-btn");
+const resetBtn = document.getElementById("reset-btn");
 
 startBtn.style.fontSize = gameFieldWidth / 20 + "px";
 
@@ -114,6 +115,7 @@ function mainLoop(timestamp) {
 	} else if (gameLost) {
 		gameLostMsg.removeAttribute("hidden");
 		ball.remove();
+		resetBtn.removeAttribute("hidden");
 	} else if (gameWon) {
 		gameWonMsg.removeAttribute("hidden");
 		ball.setAttribute("hidden", "true");
@@ -176,4 +178,8 @@ function checkHorizontalCollision(ball, thing) {
 		(ball.bottom >= thing.top && ball.bottom <= thing.bottom) ||
 		(ball.top >= thing.top && ball.top <= thing.bottom)
 	);
+}
+
+function reset() {
+	location.reload();
 }
