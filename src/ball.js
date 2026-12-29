@@ -110,8 +110,8 @@ function checkIfHitBlock() {
 			ballPrevPos.top -= verticalSpeed;
 			ballPrevPos.bottom -= verticalSpeed;
 
-			ball.style.left = ballPrevPos.left + "px";
-			ball.style.top = ballPrevPos.top + "px";
+			x = ballPrevPos.left;
+			y = ballPrevPos.top;
 
 			if (checkHorizontalCollision(ballPrevPos, blockPos)) {
 				invertHorizontal();
