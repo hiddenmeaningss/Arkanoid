@@ -61,6 +61,8 @@ function start(level = 0) {
 		case 4:
 			initializeLevel5();
 			break;
+		default:
+			location.reload();
 	}
 	displayLives();
 	levelsDiv.setAttribute("hidden", true);
