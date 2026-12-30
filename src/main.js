@@ -46,25 +46,7 @@ let recentSpatulaHit = false;
 function start(level = 0) {
 	gameField.append(ball);
 	gameField.style.cursor = "none";
-	switch (level) {
-		case 0:
-			initializeLevel1();
-			break;
-		case 1:
-			initializeLevel2();
-			break;
-		case 2:
-			initializeLevel3();
-			break;
-		case 3:
-			initializeLevel4();
-			break;
-		case 4:
-			initializeLevel5();
-			break;
-		default:
-			location.reload();
-	}
+	initializeLevel(level + 1);
 	displayLives();
 	levelsDiv.setAttribute("hidden", true);
 	requestAnimationFrame(mainLoop);
